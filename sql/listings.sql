@@ -28,30 +28,6 @@ BEGIN
 
 end //
 
-DROP PROCEDURE IF EXISTS retrieveSpecificListing;
-
-CREATE PROCEDURE retrieveSpecificListing(
-    IN input_listing_id INT UNSIGNED
-)
-
-BEGIN
-
-    SELECT
-        l.*,
-        p.name AS product_name,
-        p.image_url AS product_image_url,
-        s.size_value,
-        s.size_value AS size_value
-    FROM
-        listings l
-            JOIN
-            products p ON l.product_id = p.product_id
-            JOIN
-            sizes s ON l.size_id = s.size_id
-    WHERE
-        l.listing_id = input_listing_id;
-
-end //
 
 DROP PROCEDURE IF EXISTS retrieveSpecificActiveListing;
 

@@ -131,7 +131,6 @@ ALTER TABLE orders
 ADD CONSTRAINT fk_orders_address 
 FOREIGN KEY (address_id) REFERENCES addresses(address_id);
 
--- 3. REMAINING TABLES
 CREATE TABLE listings(
     listing_id INT UNSIGNED PRIMARY KEY AUTO_INCREMENT,
     user_id CHAR(36) NOT NULL,

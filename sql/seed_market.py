@@ -13,7 +13,7 @@ env_path = os.path.join(script_dir, '..', 'backend', '.env')
 loaded = load_dotenv(env_path)
 
 if not loaded:
-    print(f"⚠️  Warning: .env file not loaded from {env_path}")
+    print(f" Warning: .env file not loaded from {env_path}")
 
 # --- 2. CONFIGURATION ---
 DB_CONFIG = {
@@ -25,7 +25,7 @@ DB_CONFIG = {
 }
 
 if not DB_CONFIG['user'] or not DB_CONFIG['database']:
-    print("\n❌ Error: Database credentials are missing.")
+    print("\n Error: Database credentials are missing.")
     exit(1)
 
 BATCH_SIZE = 5000
@@ -52,7 +52,7 @@ def fetch_existing_data(cursor):
     cursor.execute("SELECT id, seller_fee_percentage, buyer_fee_percentage FROM fee_structures LIMIT 1")
     fee_data = cursor.fetchone()
 
-    print(f"✅ Loaded {len(user_ids)} users and {len(product_sizes)} product variations.")
+    print(f"Loaded {len(user_ids)} users and {len(product_sizes)} product variations.")
     return user_ids, product_sizes, fee_data
 
 
@@ -106,7 +106,7 @@ def generate_market_data():
     user_ids, product_sizes, fee_data = fetch_existing_data(cursor)
 
     if not user_ids:
-        print("❌ No users found! Run the SQL script to create users first.")
+        print("No users found! Run the SQL script to create users first.")
         return
 
     fee_id, seller_fee_pct, buyer_fee_pct = fee_data
@@ -126,7 +126,7 @@ def generate_market_data():
     # Start of "The Site" history
     SITE_START_DATE = datetime.now() - timedelta(days=730)
 
-    print("🚀 Starting Realistic Market Simulation...")
+    print("Starting Realistic Market Simulation...")
 
     for prod_data in tqdm(product_sizes, desc="Processing Market"):
         p_id, s_id, retail, b_id, p_name, release_date = prod_data
@@ -348,7 +348,7 @@ def generate_market_data():
             cursor.executemany(sql, data[i:i + BATCH_SIZE])
         conn.commit()
 
-    print("\n💾 Flushing buffers to database...")
+    print("\nFlushing buffers to database...")
 
     flush_buffer("""
                  INSERT INTO orders (order_id, buyer_id, seller_id, product_id, size_id, product_condition,
@@ -400,7 +400,7 @@ def generate_market_data():
 
     cursor.close()
     conn.close()
-    print("\n✅ Market Seeding Complete!")
+    print("\n Market Seeding Complete!")
 
 
 if __name__ == "__main__":

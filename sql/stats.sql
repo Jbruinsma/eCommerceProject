@@ -194,21 +194,4 @@ END //
 
 DROP PROCEDURE IF EXISTS calculateProductValue;
 
-CREATE PROCEDURE calculateProductValue(
-    IN input_product_id INT UNSIGNED,
-    IN input_product_size_id INT UNSIGNED,
-    IN input_product_condition VARCHAR(50)
-)
-
-BEGIN
-
-    CALL retrieveSaleHistory(
-        input_product_id,
-        input_product_size_id,
-        input_product_condition,
-        1
-    );
-
-END //
-
 DELIMITER ;

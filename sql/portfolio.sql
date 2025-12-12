@@ -2,25 +2,6 @@ USE ecommerce;
 
 DELIMITER //
 
-DROP PROCEDURE IF EXISTS estimateProductValue;
-
-CREATE PROCEDURE estimateProductValue(
-    IN input_product_id INT UNSIGNED,
-    IN input_size_id INT UNSIGNED,
-    IN input_product_condition VARCHAR(50)
-)
-
-BEGIN
-
-    CALL retrieveSaleHistory(
-        input_product_id,
-        input_size_id,
-        input_product_condition,
-        1
-    );
-
-END //
-
 DROP PROCEDURE IF EXISTS retrieveAllPortfolioItemsByUserId;
 
 CREATE PROCEDURE retrieveAllPortfolioItemsByUserId(IN input_user_id CHAR(36))
