@@ -1,4 +1,4 @@
-# "The Valut": an E-Commerce Project
+# "The Vault": an E-Commerce Project
 
 Built for CSCI 300, Fall 2025.
 
